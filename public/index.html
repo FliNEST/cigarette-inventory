@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Cigarette Inventory System</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div id="notification" class="notification"></div>
+
+  <div class="container">
+    <div class="header">
+      <div class="logo-title">
+        <div class="logo">📦</div>
+        <h1 class="title">CIGARETTE INVENTORY</h1>
+      </div>
+      <div class="header-buttons">
+        <button class="btn btn-reset" onclick="resetForm()">🔄 RESET</button>
+        <button class="btn btn-download" onclick="downloadCSV()">📥 DOWNLOAD</button>
+      </div>
+    </div>
+
+    <div class="inventory-table">
+      <div class="table-header">
+        <div class="col-product">PRODUCT</div>
+        <div class="col-price">PRICE</div>
+        <div class="col-sold">SOLD</div>
+        <div class="col-subtotal">SUBTOTAL</div>
+        <div class="col-stock">STOCK</div>
+      </div>
+      <div id="productRows">
+        <div class="loading-state">⏳ Loading products...</div>
+      </div>
+
+      <div class="footer-section">
+        <div class="date-section">
+          <label for="inventoryDate">📅 DATE:</label>
+          <input type="date" id="inventoryDate" class="date-input">
+        </div>
+        <div class="submit-section">
+          <div class="grand-total">
+            <span>TOTAL SOLD PRICE:</span>
+            <span id="grandTotal">₱0</span>
+          </div>
+          <button class="btn btn-submit" onclick="submitInventory()" id="submitBtn">
+            💾 SAVE INVENTORY
+          </button>
+        </div>
+        <div class="summary-grid">
+          <div class="summary-item">
+            <div class="summary-label">TOTAL SOLD PRICE</div>
+            <div class="summary-value" id="summarySoldPrice">₱0</div>
+          </div>
+          <div class="summary-item">
+            <div class="summary-label">REMAINING STOCK VALUE</div>
+            <div class="summary-value" id="summaryStockPrice">₱0</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="history-section">
+      <div class="history-header">
+        <h2>📋 SALES HISTORY</h2>
+        <button class="btn btn-clear" onclick="clearHistory()">🗑️ CLEAR ALL</button>
+      </div>
+      <div class="history-table-container">
+        <table class="history-table">
+          <thead>
+            <tr>
+              <th>#</th>
+              <th>DATE</th>
+              <th>ITEMS SOLD</th>
+              <th>TOTAL SALES</th>
+              <th>STOCK VALUE</th>
+              <th>ACTIONS</th>
+            </tr>
+          </thead>
+          <tbody id="historyBody">
+            <tr><td colspan="6" class="loading-state">Loading history...</td></tr>
+          </tbody>
+        </table>
+        <div id="noRecords" class="no-records" style="display:none;">
+          <p>No sales records yet.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
